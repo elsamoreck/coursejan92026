@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Nice Guy to Strong Man</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Transform Sections */
+        .transform {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .transform-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 300px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .transform-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .transform-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .transform-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .transform-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .transform-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .transform h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .transform p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .transform strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .transform em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Shift Box */
+        .shift-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .shift-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            align-items: center;
+        }
+
+        .shift-header h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            padding: 14px 22px;
+        }
+
+        .shift-header h3.before {
+            color: var(--gray);
+            text-align: right;
+        }
+
+        .shift-header h3.after {
+            color: var(--red);
+            text-align: left;
+        }
+
+        .shift-header .arrow-icon {
+            font-size: 18px;
+            color: var(--red);
+            padding: 0 12px;
+        }
+
+        .shift-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .shift-side {
+            padding: 26px 22px;
+        }
+
+        .shift-side.before {
+            text-align: right;
+        }
+
+        .shift-side p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .shift-side.before p {
+            color: var(--gray);
+        }
+
+        .shift-side.after p {
+            color: var(--off-white);
+        }
+
+        .shift-arrow {
+            font-size: 28px;
+            color: var(--red);
+            padding: 0 16px;
+        }
+
+        /* Action Box */
+        .action-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .action-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .action-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .transform-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+
+            .shift-header,
+            .shift-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .shift-header .arrow-icon,
+            .shift-arrow {
+                display: none;
+            }
+            
+            .shift-header h3.before,
+            .shift-side.before {
+                text-align: left;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>THE TRANSFORMATION</span>
+        </div>
+        <h1>FROM <span class="accent">"NICE GUY"</span><br>TO CONFIDENT<br>STRONG MAN</h1>
+        <p class="hero-sub">Being nice got you nowhere. This is how you transform from the guy women friend-zone into the man they can't stop thinking about.</p>
+        <div class="scroll-cue">
+            <span class="text">BEGIN</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You've been told your whole life that being nice is the path to success with women. Be accommodating. Put her first. Never disagree. Always be available. Do whatever it takes to make her happy. And somehow, magically, she'll choose you.</p>
+            <p>But it never works that way. Nice guys get friend-zoned, used, or ignored while watching women choose men who seem less "nice." The problem isn't that you're too kind—it's that "nice guy" behavior masks weakness, neediness, and fear. These four transformations break the pattern and turn you into the confident, strong man women actually want.</p>
+        </section>
+
+        <section class="transform">
+            <div class="transform-bg">01</div>
+            <div class="transform-content">
+                <div class="transform-header">
+                    <div class="transform-num"><span>01</span></div>
+                    <span class="transform-tag">TRANSFORMATION ONE</span>
+                </div>
+                <h2>FROM SEEKING APPROVAL TO HAVING STANDARDS</h2>
+                <p>Nice guys twist themselves into pretzels trying to get her to like them. They agree with everything. They hide their real opinions. They become whoever they think she wants. <strong>This approval-seeking is repulsive—not attractive.</strong></p>
+                <p>Strong men have standards and express them openly. They don't need her approval because their self-worth comes from within. <em>When you stop seeking her validation and start evaluating whether she meets your standards, the entire dynamic flips.</em></p>
+                <div class="shift-box">
+                    <div class="shift-header">
+                        <h3 class="before">NICE GUY</h3>
+                        <span class="arrow-icon">→</span>
+                        <h3 class="after">STRONG MAN</h3>
+                    </div>
+                    <div class="shift-body">
+                        <div class="shift-side before">
+                            <p>"I hope she likes me. What can I do to make her happy? I'll be whatever she wants me to be."</p>
+                        </div>
+                        <span class="shift-arrow">→</span>
+                        <div class="shift-side after">
+                            <p>"I like her, but does she meet my standards? Can she add value to my life? Let's find out."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>THE SHIFT</h3>
+                    <p>Write down 5 qualities you actually require in a partner. Not what you think you should want—what you actually need. Then evaluate women against these standards instead of hoping they'll accept you.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transform">
+            <div class="transform-bg">02</div>
+            <div class="transform-content">
+                <div class="transform-header">
+                    <div class="transform-num"><span>02</span></div>
+                    <span class="transform-tag">TRANSFORMATION TWO</span>
+                </div>
+                <h2>FROM AVOIDING CONFLICT TO ENFORCING BOUNDARIES</h2>
+                <p>Nice guys avoid conflict at all costs. They let disrespect slide. They accept bad behavior. They'd rather keep the peace than risk upsetting her. <strong>But this conflict-avoidance signals you're weak and easy to walk over.</strong></p>
+                <p>Strong men have clear boundaries and enforce them without apology. They call out behavior that doesn't work for them. <em>A single boundary enforced is worth a thousand words about self-respect.</em></p>
+                <div class="shift-box">
+                    <div class="shift-header">
+                        <h3 class="before">NICE GUY</h3>
+                        <span class="arrow-icon">→</span>
+                        <h3 class="after">STRONG MAN</h3>
+                    </div>
+                    <div class="shift-body">
+                        <div class="shift-side before">
+                            <p>"She flaked on me again but I don't want to make her feel bad. I'll just say it's fine."</p>
+                        </div>
+                        <span class="shift-arrow">→</span>
+                        <div class="shift-side after">
+                            <p>"You canceled last minute twice. That doesn't work for me. If you're not serious about meeting up, let's not waste each other's time."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>THE SHIFT</h3>
+                    <p>Identify one behavior you've been tolerating that bothers you. Next time it happens, address it directly: "That doesn't work for me." If it happens again, walk away. Your boundaries mean nothing if you don't enforce them.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transform">
+            <div class="transform-bg">03</div>
+            <div class="transform-content">
+                <div class="transform-header">
+                    <div class="transform-num"><span>03</span></div>
+                    <span class="transform-tag">TRANSFORMATION THREE</span>
+                </div>
+                <h2>FROM ALWAYS AVAILABLE TO SELECTIVELY AVAILABLE</h2>
+                <p>Nice guys drop everything when she texts. They have no plans, no priorities, no life outside of hoping for her attention. <strong>This constant availability communicates you have nothing better to do than wait for her.</strong></p>
+                <p>Strong men have rich, fulfilling lives. They respond when they're free—not immediately. They have plans that sometimes take priority. <em>Scarcity creates value. Your time should be earned, not guaranteed.</em></p>
+                <div class="shift-box">
+                    <div class="shift-header">
+                        <h3 class="before">NICE GUY</h3>
+                        <span class="arrow-icon">→</span>
+                        <h3 class="after">STRONG MAN</h3>
+                    </div>
+                    <div class="shift-body">
+                        <div class="shift-side before">
+                            <p>"She texted! I'll respond immediately no matter what I'm doing. I'll cancel my plans if she wants to hang out."</p>
+                        </div>
+                        <span class="shift-arrow">→</span>
+                        <div class="shift-side after">
+                            <p>"I'm in the middle of something. I'll respond when I'm free. Thursday doesn't work—I already have plans. How's Saturday?"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>THE SHIFT</h3>
+                    <p>Build a life you're proud of: career goals, fitness routine, social circle, hobbies. Fill your schedule. When she reaches out and you're genuinely busy, tell her. Let her work around your schedule—not the other way around.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transform">
+            <div class="transform-bg">04</div>
+            <div class="transform-content">
+                <div class="transform-header">
+                    <div class="transform-num"><span>04</span></div>
+                    <span class="transform-tag">TRANSFORMATION FOUR</span>
+                </div>
+                <h2>FROM HIDING INTENT TO BEING DIRECT</h2>
+                <p>Nice guys pretend they want friendship while secretly hoping for more. They hide their attraction, avoid making moves, and act like they're okay being "just friends." <strong>This dishonesty is exactly why women don't trust nice guys.</strong></p>
+                <p>Strong men are honest about their intentions. They're direct about being attracted. They make moves without apology. <em>Honesty about what you want is respect—pretending otherwise is manipulation.</em></p>
+                <div class="shift-box">
+                    <div class="shift-header">
+                        <h3 class="before">NICE GUY</h3>
+                        <span class="arrow-icon">→</span>
+                        <h3 class="after">STRONG MAN</h3>
+                    </div>
+                    <div class="shift-body">
+                        <div class="shift-side before">
+                            <p>"I'll be her friend first and maybe eventually she'll see me as more than that. I'll just wait."</p>
+                        </div>
+                        <span class="shift-arrow">→</span>
+                        <div class="shift-side after">
+                            <p>"I think you're attractive and I'd like to take you out. Thursday at 7. You interested or not?"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>THE SHIFT</h3>
+                    <p>Next time you're interested in someone, make it clear immediately. Don't hide behind friendship. Ask her out directly. If she says no, accept it and move on—don't stick around pretending you're fine being friends when you're not.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Four transformations that break the nice guy pattern forever. Stop seeking approval and develop standards. Stop avoiding conflict and enforce boundaries. Stop being always available and build a valuable life. Stop hiding your intentions and be direct. Make these shifts and you stop being the safe, forgettable option. You become the confident, strong man who doesn't need to beg for attention because he commands it naturally.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Become the Man Women Actually Want?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete transformation from nice guy to confident, attractive man.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
